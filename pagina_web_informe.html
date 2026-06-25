@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Informe de Contenido Multimedia - PA2 C2 | Grupo 3</title>
+    <style>
+        :root {
+            --uc-blue: #003366;
+            --uc-gold: #C9A227;
+            --uc-light: #F5F7FA;
+            --uc-dark: #1A1A2E;
+            --text: #333333;
+            --text-light: #666666;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Georgia', 'Times New Roman', serif;
+            line-height: 1.8;
+            color: var(--text);
+            background: #ffffff;
+        }
+        /* HEADER INSTITUCIONAL */
+        .header {
+            background: linear-gradient(135deg, var(--uc-blue) 0%, #001a33 100%);
+            color: white;
+            padding: 60px 20px 40px;
+            text-align: center;
+            border-bottom: 4px solid var(--uc-gold);
+        }
+        .header h1 {
+            font-size: 2.2em;
+            font-weight: 700;
+            margin-bottom: 10px;
+            letter-spacing: 1px;
+        }
+        .header .subtitle {
+            font-size: 1.3em;
+            color: var(--uc-gold);
+            margin-bottom: 20px;
+            font-weight: 600;
+        }
+        .header .meta {
+            font-size: 0.95em;
+            opacity: 0.9;
+            line-height: 1.6;
+        }
+        .header .meta strong { color: var(--uc-gold); }
+        
+        /* NAV */
+        .nav {
+            background: var(--uc-dark);
+            padding: 15px;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .nav ul {
+            list-style: none;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .nav a {
+            color: white;
+            text-decoration: none;
+            padding: 8px 16px;
+            border-radius: 4px;
+            transition: all 0.3s;
+            font-size: 0.9em;
+            font-weight: 500;
+        }
+        .nav a:hover {
+            background: var(--uc-gold);
+            color: var(--uc-dark);
+        }
+        
+        /* CONTENIDO */
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+        .section {
+            margin-bottom: 50px;
+            padding-bottom: 30px;
+            border-bottom: 1px solid #e0e0e0;
+        }
+        .section:last-child { border-bottom: none; }
+        .section-title {
+            font-size: 1.8em;
+            color: var(--uc-blue);
+            margin-bottom: 25px;
+            padding-bottom: 10px;
+            border-bottom: 3px solid var(--uc-gold);
+            font-weight: 700;
+        }
+        .section-title span {
+            color: var(--uc-gold);
+            font-size: 0.8em;
+            margin-right: 10px;
+        }
+        .subsection-title {
+            font-size: 1.4em;
+            color: var(--uc-dark);
+            margin: 30px 0 15px;
+            font-weight: 600;
+        }
+        .body-text {
+            text-align: justify;
+            margin-bottom: 20px;
+            text-indent: 40px;
+            font-size: 1.05em;
+        }
+        .body-text.no-indent { text-indent: 0; }
+        
+        /* LISTAS */
+        .numbered-list {
+            margin: 20px 0 20px 40px;
+            counter-reset: item;
+            list-style: none;
+        }
+        .numbered-list li {
+            margin-bottom: 15px;
+            text-align: justify;
+            position: relative;
+            padding-left: 35px;
+        }
+        .numbered-list li::before {
+            content: counter(item) ".";
+            counter-increment: item;
+            position: absolute;
+            left: 0;
+            color: var(--uc-blue);
+            font-weight: 700;
+            font-size: 1.1em;
+        }
+        
+        /* CITAS */
+        .source-list {
+            margin: 20px 0;
+            padding-left: 20px;
+        }
+        .source-list li {
+            margin-bottom: 12px;
+            text-align: justify;
+            list-style: none;
+            position: relative;
+            padding-left: 20px;
+        }
+        .source-list li::before {
+            content: "•";
+            position: absolute;
+            left: 0;
+            color: var(--uc-gold);
+            font-weight: bold;
+            font-size: 1.2em;
+        }
+        
+        /* LINKS PLACEHOLDER */
+        .link-box {
+            background: var(--uc-light);
+            border-left: 4px solid var(--uc-gold);
+            padding: 15px 20px;
+            margin: 15px 0;
+            font-family: monospace;
+            color: var(--uc-blue);
+            border-radius: 0 4px 4px 0;
+        }
+        
+        /* FOOTER */
+        .footer {
+            background: var(--uc-blue);
+            color: white;
+            text-align: center;
+            padding: 30px 20px;
+            margin-top: 60px;
+        }
+        .footer p { opacity: 0.85; font-size: 0.9em; }
+        
+        /* RESPONSIVE */
+        @media (max-width: 768px) {
+            .header h1 { font-size: 1.5em; }
+            .nav ul { flex-direction: column; align-items: center; }
+            .container { padding: 20px 15px; }
+            .body-text { text-indent: 25px; font-size: 1em; }
+        }
+        
+        /* SCROLLBAR */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #f1f1f1; }
+        ::-webkit-scrollbar-thumb { background: var(--uc-blue); border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #002244; }
+    </style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="header">
+    <h1>INFORME: CONTENIDO MULTIMEDIA</h1>
+    <div class="subtitle">Producto Académico 2 del C2</div>
+    <div class="meta">
+        <strong>ASIGNATURA:</strong> GESTIÓN DEL APRENDIZAJE Y CULTURA DIGITAL<br>
+        <strong>DOCENTE:</strong> Roberto Johnny Macetas Rodriguez<br><br>
+        <strong>INTEGRANTES:</strong><br>
+        Carhuancho Gabriel Pedro Elvis<br>
+        Cosme Estrella Angel Sebastian<br>
+        Ortega Manani Haziel Efrain<br>
+        Villanueva Rodriguez Paolo Josue<br><br>
+        <strong>Universidad Continental — Perú, 2025</strong>
+    </div>
+</header>
+
+<!-- NAVEGACIÓN -->
+<nav class="nav">
+    <ul>
+        <li><a href="#intro">1. Introducción</a></li>
+        <li><a href="#proceso">2. Proceso</a></li>
+        <li><a href="#herramientas">3. Herramientas</a></li>
+        <li><a href="#justificacion">4. Justificación</a></li>
+        <li><a href="#fuentes">5. Fuentes</a></li>
+        <li><a href="#reflexion">6. Reflexión</a></li>
+    </ul>
+</nav>
+
+<!-- CONTENIDO -->
+<main class="container">
+
+    <!-- SECCIÓN 1: INTRODUCCIÓN -->
+    <section class="section" id="intro">
+        <h2 class="section-title"><span>01</span>INTRODUCCIÓN</h2>
+        
+        <p class="body-text">
+            En el presente siglo XXI, la intersección entre el Derecho y la cultura digital ha dejado de ser una mera posibilidad teórica para convertirse en una realidad ineludible que redefine la práctica jurisdiccional, la tutela de derechos fundamentales y la misma arquitectura del Estado de Derecho. En ese orden de ideas, el Expediente Judicial Electrónico (EJE) emerge como el eje transversal de la transformación digital de la administración de justicia en el Perú, constituyendo un paradigma que trasciende la mera digitalización de documentos para proyectarse como un ecosistema integrado de gestión procesal, transparencia institucional y acceso a la justicia. Asimismo, el desarrollo de herramientas LegalTech —entendidas como el conjunto de tecnologías aplicadas a la prestación de servicios legales, la gestión de conflictos y la optimización de la función jurisdiccional— ha irrumpido con fuerza en el foro peruano, demandando de los operadores de justicia, abogados litigantes y estudiantes de derecho una competencia digital que no se limita al conocimiento instrumental de plataformas, sino que exige una comprensión crítica de los fundamentos normativos, los estándares técnicos y las garantías constitucionales que sustentan el debido proceso en su dimensión electrónica.
+        </p>
+        
+        <p class="body-text">
+            La importancia de esta temática radica, primordialmente, en su impacto directo sobre la celeridad procesal, principio rector consagrado en el artículo 139, inciso 3 de la Constitución Política del Estado, y desarrollado en la Ley N° 30229, que modifica el Código Procesal Civil para incorporar el expediente electrónico y la notificación electrónica. Por consiguiente, el EJE y la Mesa de Partes Electrónica (MPE) constituyen mecanismos esenciales para descongestionar los órganos jurisdiccionales, reducir los tiempos de tramitación y eliminar las barreras geográficas que históricamente han limitado el acceso a la justicia de ciudadanos ubicados en zonas rurales y de frontera. En consecuencia, para los futuros abogados egresados de la Universidad Continental, dominar el EJE, la firma digital, el visor judicial y el ecosistema LegalTech no es una opción competencial contingente, sino una exigencia de formación profesional indispensable para garantizar la vigencia efectiva del derecho de defensa y la debida motivación de las resoluciones en un entorno digitalizado, alineado con los estándares de la Mesa de Partes Electrónica del Poder Judicial del Perú.
+        </p>
+        
+        <p class="body-text">
+            No obstante lo anterior, la implementación de la transformación digital de la justicia no está exenta de limitaciones y desafíos estructurales que deben ser abordados con rigor académico. En primer lugar, la brecha digital persisten en amplias zonas rurales del territorio peruano, donde la conectividad limitada, la falta de dispositivos electrónicos y el bajo nivel de alfabetización digital dificultan el acceso equitativo a los sistemas de justicia electrónica, vulnerando el principio de igualdad de armas reconocido en el artículo 139, inciso 14 de la Constitución. En segundo lugar, la resistencia al cambio cultural dentro del propio Poder Judicial y entre los abogados de la práctica forense tradicional genera un fenómeno de inercia institucional que retrasa la adopción plena de las herramientas digitales, afectando la eficiencia operativa de los centros de distribución procesal y las secretarías judiciales. En tercer lugar, los problemas de ciberseguridad, la protección de datos personales conforme a la Ley N° 29733 —Ley de Protección de Datos Personales— y la vulnerabilidad de los sistemas informáticos ante ciberataques o filtraciones de información sensible constituyen riesgos que deben ser mitigados mediante protocolos de compliance, auditoría informática y arquitecturas de seguridad robustas, a fin de garantizar la integridad, confidencialidad y disponibilidad de la información contenida en los expedientes judiciales electrónicos.
+        </p>
+    </section>
+
+    <!-- SECCIÓN 2: PROCESO DE CREACIÓN -->
+    <section class="section" id="proceso">
+        <h2 class="section-title"><span>02</span>PROCESO DE CREACIÓN DEL CONTENIDO</h2>
+        
+        <h3 class="subsection-title">2.1. Planificación del contenido</h3>
+        <p class="body-text">
+            En la etapa de planificación, el Grupo 3 de la asignatura Gestión del Aprendizaje y Cultura Digital definió como eje temático central la transformación digital de la justicia peruana, focalizando el análisis en el Expediente Judicial Electrónico (EJE) como articulador del ecosistema LegalTech en el Perú. El objetivo general del contenido multimedia radicó en generar una pieza educativa de alto impacto visual y didáctico que permitiera a estudiantes de derecho, litigantes y público en general comprender de manera integral el origen normativo, el funcionamiento técnico y las implicancias ético-jurídicas del EJE. Para ello, se identificó un público objetivo compuesto por estududiantes de pregrado y posgrado de la Facultad de Derecho de la Universidad Continental, jóvenes abogados en ejercicio y profesionales del derecho interesados en la innovación tecnológica aplicada a la justicia. Asimismo, se optó por una combinación de formatos digitales que maximizara la retención de información: una infografía animada diseñada en Canva, que permitiera visualizar cronológicamente la evolución del expediente electrónico desde su creación normativa hasta su implementación actual, y un video explicativo interactivo elaborado en Genially, capaz de integrar ventanas emergentes, mapas de navegación y cuestionarios de autoevaluación sobre derecho procesal digital.
+        </p>
+        
+        <h3 class="subsection-title">2.2. Producción</h3>
+        <p class="body-text">
+            La fase de producción se estructuró a partir de un guion gráfico (storyboard) jurídico que segmentó el contenido en cuatro fases temáticas: (i) Origen y marco normativo del EJE, abordando la Ley N° 30229, el Decreto Supremo N° 005-2014-JUS y las Resoluciones de la Presidencia del Poder Judicial; (ii) Firma digital y certificación electrónica, analizando el rol de la Entidad Prestadora de Servicios de Certificación (EPSC) y la validez jurídica del artículo 5 de la Ley N° 27269; (iii) Visor judicial y plataformas de seguimiento de procesos, explicando el funcionamiento del Sistema de Seguimiento de Procesos del Poder Judicial; y (iv) Ética y compliance en el uso de herramientas LegalTech, reflexionando sobre la responsabilidad profesional del abogado digital, la protección de datos personales y los estándares deontológicos ante la ciberseguridad. Para la co-creación y edición sincrónica, el equipo utilizó herramientas cooperativas como Google Drive y Google Docs, lo cual permitió la revisión colaborativa en tiempo real, la asignación de comentarios y sugerencias, y la trazabilidad de versiones del guion técnico antes de su traslado a Canva y Genially.
+        </p>
+        
+        <h3 class="subsection-title">2.3. Edición y optimización</h3>
+        <p class="body-text">
+            Durante la etapa de edición y optimización, se aplicaron rigurosos controles de calidad que abarcaron tanto la dimensión técnica como la dimensión jurídico-formal del contenido. En el plano jurídico, se realizó una revisión exhaustiva de la sintaxis terminológica empleada, verificando la correcta utilización de expresiones técnicas como 'habeas data', 'compliance', 'proceso contencioso-administrativo', 'firma digital', 'notificación electrónica' y 'debido proceso digital', asegurando que cada concepto se empleara conforme a su definición normativa y doctrinaria. En el plano visual, se homogeneizó la paleta de colores institucionales de la Universidad Continental (azul corporativo, blanco y dorado), garantizando que la identidad gráfica de la infografía y el video respondieran a los estándares de marca de la casa de estudios. Asimismo, se optimizaron los archivos multimedia para su exportación en formatos de alta definición (MP4 para video y PNG vectorial para infografía), asegurando tiempos de carga reducidos y compatibilidad multiplataforma, sin comprometer la resolución ni la legibilidad de los textos jurídicos insertados.
+        </p>
+        
+        <h3 class="subsection-title">2.4. Distribución</h3>
+        <p class="body-text">
+            La estrategia de distribución del contenido multimedia se fundamentó en criterios de alcance profesional, visibilidad institucional y sostenibilidad del repositorio digital. En ese sentido, se seleccionó LinkedIn como la plataforma principal de divulgación corporativa y profesional, dado que esta red social concentra a la comunidad jurídica peruana, incluyendo magistrados, abogados litigantes, investigadores y estudiantes de derecho, permitiendo así el posicionamiento de la marca personal de los integrantes del grupo ante el foro legal nacional. Concomitantemente, se optó por YouTube como plataforma de almacenamiento público y repositorio de video, aprovechando su capacidad de indexación, su función de subtitulado automático y su accesibilidad universal, lo cual garantiza que el material educativo permanezca disponible para futuras cohortes de la asignatura y para el público general interesado en la justicia digital. Por consiguiente, se publicaron las piezas en ambas plataformas con descripciones jurídicas detalladas, hashtags temáticos (#LegalTech, #ExpedienteJudicialElectrónico, #DerechoDigital, #UniversidadContinental) y etiquetas de geolocalización.
+        </p>
+        
+        <div class="link-box">
+            Link del producto digital en LinkedIn: [PEGA AQUÍ EL ENLACE DE TU LINKEDIN]
+        </div>
+        <div class="link-box">
+            Link del producto digital en YouTube: [PEGA AQUÍ EL ENLACE DE TU YOUTUBE]
+        </div>
+        
+        <h3 class="subsection-title">2.5. Evaluación y reflexión</h3>
+        <p class="body-text">
+            La evaluación del impacto del contenido multimedia se diseñó mediante un instrumento de recopilación de datos digital elaborado en Google Forms, el cual fue estructurado con una combinación de métricas cualitativas y cuantitativas para obtener una retroalimentación holística del producto académico. La encuesta incluyó una escala Likert de cinco niveles (1: Totalmente en desacuerdo; 5: Totalmente de acuerdo) para medir variables como claridad expositiva, utilidad didáctica, calidad visual, rigor jurídico del contenido y disposición a compartir el material con pares académicos. Asimismo, se incorporaron preguntas abiertas que permitieron a los evaluadores (estudiantes de la Facultad de Derecho, docentes y profesionales invitados) expresar observaciones críticas sobre la profundidad del tratamiento del EJE, la pertinencia de los ejemplos jurisprudenciales y la usabilidad de los elementos interactivos del video. La reflexión grupal posterior evidenció que el diseño de la encuesta fortaleció la capacidad de los integrantes para articular indicadores de evaluación de aprendizaje basados en tecnología, competencia esencial para la gestión del conocimiento en entornos digitales.
+        </p>
+        
+        <div class="link-box">
+            Link de la encuesta de Google Forms: [PEGA AQUÍ EL ENLACE DE TU FORMULARIO]
+        </div>
+    </section>
+
+    <!-- SECCIÓN 3: HERRAMIENTAS -->
+    <section class="section" id="herramientas">
+        <h2 class="section-title"><span>03</span>HERRAMIENTAS Y PLATAFORMAS UTILIZADAS</h2>
+        
+        <ol class="numbered-list">
+            <li><strong>Canva (Diseño gráfico de esquemas cronológicos):</strong> Se utilizó esta plataforma para la elaboración de la infografía animada que explica la evolución normativa y operativa del Expediente Judicial Electrónico en el Perú. Su interfaz intuitiva y su amplia biblioteca de plantillas académicas permitieron estructurar esquemas cronológicos, diagramas de flujo procesal y comparativos visuales entre el expediente físico y el expediente electrónico, facilitando la comprensión de conceptos complejos de derecho procesal civil y penal para el público objetivo.</li>
+            
+            <li><strong>Genially (Interactividad con ventanas emergentes sobre derecho procesal):</strong> Se empleó esta herramienta para la creación del video explicativo interactivo, incorporando ventanas emergentes (pop-ups), enlaces internos, mapas de navegación no lineal y elementos de gamificación que permiten al usuario explorar cada fase del EJE de manera autónoma. Su capacidad de integrar contenido multimedia dentro de una misma pieza educativa la convierte en una plataforma idónea para la enseñanza del derecho procesal digital.</li>
+            
+            <li><strong>Google Drive / Google Docs (Co-creación y edición sincrónica):</strong> Se usaron como herramientas de trabajo colaborativo para la redacción del guion jurídico, la centralización de fuentes normativas y doctrinarias, y la revisión entre pares en tiempo real. Google Docs permitió la trazabilidad de cambios mediante el historial de versiones y la asignación de comentarios específicos sobre la terminología jurídica utilizada, garantizando la coherencia terminológica y la precisión normativa del contenido final.</li>
+            
+            <li><strong>Google Forms (Recopilación y análisis estadístico de retroalimentación):</strong> Se utilizó para diseñar y aplicar la encuesta de evaluación del producto multimedia, permitiendo la recolección automatizada de respuestas, la generación de gráficos estadísticos descriptivos y la exportación de datos en formato CSV para su análisis posterior. Esta plataforma resulta fundamental para la evaluación formativa y sumativa en entornos de aprendizaje digital, alineándose con los estándares de evaluación de la competencia digital.</li>
+        </ol>
+    </section>
+
+    <!-- SECCIÓN 4: JUSTIFICACIÓN -->
+    <section class="section" id="justificacion">
+        <h2 class="section-title"><span>04</span>JUSTIFICACIÓN DE LA SELECCIÓN DE HERRAMIENTAS Y PLATAFORMA</h2>
+        
+        <p class="body-text">
+            La selección de las herramientas Canva, Genially, Google Drive, Google Docs y Google Forms, así como de las plataformas de distribución LinkedIn y YouTube, responde a una estrategia pedagógica y profesionalizadora diseñada para potenciar las competencias digitales de los estudiantes de Derecho de la Universidad Continental en el contexto de la formación del abogado del siglo XXI. En primer lugar, Canva y Genially fueron elegidas por su baja curva de aprendizaje y su alto impacto visual, características que permiten a los estudiantes de derecho —cuya formación tradicional se centra en el análisis dogmático y jurisprudencial— generar productos multimedia de calidad profesional sin requerir conocimientos avanzados de diseño gráfico o programación web, democratizando así el acceso a la comunicación visual legal. En ese orden de ideas, el impacto visual no es un mero añadido estético, sino un componente estratégico para la pedagogía jurídica, dado que la simplificación visual de conceptos abstractos —como la firma digital, la cadena de custodia electrónica o la validez probatoria de documentos digitales— facilita la transferencia de conocimiento y la retención a largo plazo. En segundo lugar, LinkedIn se justifica como plataforma de distribución privilegiada porque constituye el entorno digital profesional por excelencia para la comunidad jurídica peruana; publicar contenido de valor sobre LegalTech y EJE en esta red permite a los estudiantes iniciar la construcción de su marca personal (personal branding) frente a las firmas legales del foro peruano, demostrando proactividad, actualización normativa y competencias digitales diferenciales que son altamente valoradas en el mercado laboral jurídico contemporáneo. Consecuentemente, la integración de estas herramientas no solo responde a una lógica de utilidad académica inmediata, sino que proyecta una visión estratégica de la carrera profesional del abogado moderno, quien debe ser capaz de transitar entre el mundo de la norma abstracta y el ecosistema de la tecnología aplicada, garantizando así su relevancia en un mercado legal cada vez más competitivo, globalizado y digitalizado.
+        </p>
+    </section>
+
+    <!-- SECCIÓN 5: FUENTES -->
+    <section class="section" id="fuentes">
+        <h2 class="section-title"><span>05</span>CITACIÓN Y ATRIBUCIÓN DE LAS FUENTES</h2>
+        
+        <ul class="source-list">
+            <li>Carhuancho Gabriel, P. E. (2025). <em>Poder Judicial del Perú.</em> Portal institucional del Poder Judicial. Recuperado de <a href="https://pj.gob.pe" target="_blank">https://pj.gob.pe</a></li>
+            <li>Cosme Estrella, A. S. (2025). <em>Diario Oficial El Peruano.</em> Portal de publicaciones normativas del Estado Peruano. Recuperado de <a href="https://facebook.com" target="_blank">https://facebook.com</a></li>
+            <li>Ortega Manani, H. E. (2025). <em>Universidad Continental.</em> Repositorio institucional y portal académico. Recuperado de <a href="https://ucontinental.edu.pe" target="_blank">https://ucontinental.edu.pe</a></li>
+            <li>Villanueva Rodriguez, P. J. (2025). <em>Gobierno de México.</em> Portal de información gubernamental y referencias académicas complementarias. Recuperado de <a href="https://www.gob.mx" target="_blank">https://www.gob.mx</a></li>
+        </ul>
+    </section>
+
+    <!-- SECCIÓN 6: REFLEXIÓN -->
+    <section class="section" id="reflexion">
+        <h2 class="section-title"><span>06</span>REFLEXIÓN SOBRE EL TRABAJO EN EQUIPO Y EL APRENDIZAJE OBTENIDO</h2>
+        
+        <p class="body-text">
+            El trabajo colaborativo desarrollado en la nube para la elaboración del presente Producto Académico 2 constituyó una experiencia formativa trascendental en la gestión del aprendizaje y la cultura digital, pues permitió al Grupo 3 internalizar las dinámicas del trabajo asíncrono, la coordinación de tareas mediante herramientas de productividad colaborativa y la resolución de conflictos creativos en un entorno mediado por tecnología. En ese sentido, el uso de Google Drive y Google Docs como espacios de co-creación no solo facilitó la distribución de roles —designación de investigadores normativos, redactores de guiones, diseñadores gráficos y evaluadores de impacto—, sino que también evidenció la importancia de la trazabilidad documental, el versionamiento de archivos y la retroalimentación continua como pilares de la metodología del trabajo en equipo digital. Asimismo, el proceso de validación mutua del contenido jurídico permitió fortalecer la capacidad crítica de cada integrante, desarrollando una actitud de revisión colaborativa que trasciende la mera corrección ortográfica para abarcar la verificación de la vigencia normativa, la pertinencia de las fuentes citadas y la coherencia argumentativa del discurso legal. En consecuencia, la experiencia demostró que el aprendizaje basado en proyectos multimedia no solo consolida competencias técnicas, sino que también fomenta habilidades blandas esenciales como la comunicación asertiva, la empatía profesional y la responsabilidad compartida en la producción de conocimiento.
+        </p>
+        
+        <p class="body-text">
+            Por otro lado, la reflexión final nos lleva a comprender que el rol del abogado en el siglo XXI ya no puede circunscribirse a la interpretación hermenéutica de la norma abstracta ni a la litigación oral en estrados tradicionales; por el contrario, el jurista contemporáneo debe desenvolverse con solvencia en la arquitectura digital de los sistemas de justicia, comprendiendo los protocolos de ciberseguridad, la validez técnica de la firma electrónica, los flujos de datos del expediente judicial y los alegatos visuales que emergen como nuevas formas de argumentación en el debido proceso. En ese orden de ideas, el dominio del EJE, la Mesa de Partes Electrónica y las herramientas LegalTech no constituye un complemento opcional de la formación abogadil, sino una extensión inevitable del ejercicio profesional del Derecho, exigida por la evolución de la sociedad de la información y la consagración constitucional del acceso a la justicia. Por consiguiente, la presente experiencia académica ha proyectado a los integrantes del grupo hacia una comprensión integral del Derecho Digital, permitiéndonos asumir con responsabilidad ética y competencia técnica el compromiso de contribuir a una justicia más ágil, transparente, inclusiva y alineada con los estándares de la cuarta revolución industrial.
+        </p>
+    </section>
+
+</main>
+
+<!-- FOOTER -->
+<footer class="footer">
+    <p><strong>Grupo 3 — NRC 32856</strong> | Gestión del Aprendizaje y Cultura Digital | Universidad Continental</p>
+    <p style="margin-top: 8px;">© 2025 — Todos los derechos reservados</p>
+</footer>
+
+</body>
+</html>
